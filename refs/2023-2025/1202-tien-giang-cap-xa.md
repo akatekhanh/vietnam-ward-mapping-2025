@@ -1,0 +1,71 @@
+# NGHỊ QUYẾT Về việc sắp xếp đơn vị hành chính cấp xã của tỉnh Tiền Giang giai đoạn 2023 - 2025
+
+Số hiệu: 1202/NQ-UBTVQH15
+Nguồn: https://daibieunhandan.vn/nghi-quyet-ve-viec-sap-xep-don-vi-hanh-chinh-cap-xa-cua-tinh-tien-giang-giai-doan-2023-2025-10348629.html
+Tải về: 2026-12-11
+
+---
+
+ỦY BAN THƯỜNG VỤ QUỐC HỘI
+
+Căn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam;
+
+Căn cứ Luật Tổ chức chính quyền địa phương số 77/2015/QH13 đã được sửa đổi, bổ sung một số điều theo Luật số 21/2017/QH14, Luật số 47/2019/QH14, Luật số 31/2024/QH15, Luật số 34/2024/QH15 và Luật số 43/2024/QH15;
+
+Căn cứ Nghị quyết số 1211/2016/UBTVQH13 ngày 25 tháng 5 năm 2016 của Ủy ban Thường vụ Quốc hội về tiêu chuẩn của đơn vị hành chính và phân loại đơn vị hành chính đã được sửa đổi, bổ sung một số điều theo Nghị quyết số 27/2022/UBTVQH15 ngày 21 tháng 9 năm 2022 của Ủy ban Thường vụ Quốc hội;
+
+Căn cứ Nghị quyết số 35/2023/UBTVQH15 ngày 12 tháng 7 năm 2023 của Ủy ban Thường vụ Quốc hội về việc sắp xếp đơn vị hành chính cấp huyện, cấp xã giai đoạn 2023 - 2030;
+
+Căn cứ Nghị quyết số 50/2024/UBTVQH15 ngày 22 tháng 8 năm 2024 của Ủy ban Thường vụ Quốc hội quy định một số nội dung liên quan đến việc bảo đảm yêu cầu phân loại đô thị và tiêu chuẩn của đơn vị hành chính để thực hiện sắp xếp đơn vị hành chính cấp huyện, cấp xã giai đoạn 2023 - 2025;
+
+Xét đề nghị của Chính phủ tại Tờ trình số 419/TTr-CP ngày 11 tháng 9 năm 2024 và Báo cáo thẩm tra số 3259/BC-UBPL15 ngày 26 tháng 9 năm 2024 của Ủy ban Pháp luật,
+
+QUYẾT NGHỊ:
+
+Điều 1. Sắp xếp các đơn vị hành chính cấp xã thuộc tỉnh Tiền Giang
+
+1. Sắp xếp các đơn vị hành chính cấp xã thuộc huyện Châu Thành như sau:
+
+a) Nhập toàn bộ diện tích tự nhiên là 4,75 km2, quy mô dân số là 4.966 người của xã Hữu Đạo và toàn bộ diện tích tự nhiên là 3,44 km2, quy mô dân số là 7.705 người của xã Dưỡng Điềm vào xã Bình Trưng. Sau khi nhập, xã Bình Trưng có diện tích tự nhiên là 17,37 km2 và quy mô dân số là 23.989 người.
+
+Xã Bình Trưng giáp các xã Bàn Long, Điềm Hy, Đông Hòa, Nhị Bình, Vĩnh Kim; huyện Cai Lậy và thị xã Cai Lậy;
+
+b) Nhập toàn bộ diện tích tự nhiên là 4,98 km2, quy mô dân số là 15.284 người của xã Tân Lý Tây vào thị trấn Tân Hiệp. Sau khi nhập, thị trấn Tân Hiệp có diện tích tự nhiên là 5,74 km2 và quy mô dân số là 24.653 người.
+
+Thị trấn Tân Hiệp giáp các xã Tân Hương, Tây Lý Đông, Thân Cửu Nghĩa và huyện Chợ Gạo;
+
+c) Sau khi sắp xếp, huyện Châu Thành có 20 đơn vị hành chính cấp xã, gồm 19 xã và 01 thị trấn.
+
+2. Sắp xếp các đơn vị hành chính cấp xã thuộc thành phố Mỹ Tho như sau:
+
+a) Nhập toàn bộ diện tích tự nhiên là 0,4 km2, quy mô dân số là 10.553 người của Phường 7 vào Phường 1. Sau khi nhập, Phường 1 có diện tích tự nhiên là 1,18 km2 và quy mô dân số là 21.097 người.
+
+Phường 1 giáp Phường 2, Phường 4, phường Tân Long, xã Đạo Thạnh và xã Mỹ Phong;
+
+b) Nhập toàn bộ diện tích tự nhiên là 0,54 km2, quy mô dân số là 10.530 người của Phường 3 và toàn bộ diện tích tự nhiên là 0,70 km2, quy mô dân số là 11.101 người của Phường 8 vào Phường 2. Sau khi nhập, Phường 2 có diện tích tự nhiên là 1,95 km2 và quy mô dân số là 34.510 người.
+
+Phường 2 giáp Phường 1, Phường 9, phường Tân Long và xã Mỹ Phong;
+
+c) Sau khi sắp xếp, thành phố Mỹ Tho có 14 đơn vị hành chính cấp xã, gồm 08 phường và 06 xã.
+
+3. Sau khi sắp xếp các đơn vị hành chính cấp xã, tỉnh Tiền Giang có 11 đơn vị hành chính cấp huyện, gồm 08 huyện, 01 thị xã và 02 thành phố; 164 đơn vị hành chính cấp xã, gồm 135 xã, 21 phường và 08 thị trấn.
+
+Điều 2. Hiệu lực thi hành
+
+Nghị quyết này có hiệu lực thi hành từ ngày 01 tháng 11 năm 2024.
+
+Điều 3. Tổ chức thực hiện
+
+1. Chính phủ, Hội đồng nhân dân, Ủy ban nhân dân tỉnh Tiền Giang và các cơ quan, tổ chức hữu quan có trách nhiệm tổ chức thi hành Nghị quyết này; sắp xếp, kiện toàn bộ máy các cơ quan, tổ chức ở địa phương; ổn định đời sống của Nhân dân địa phương, bảo đảm yêu cầu phát triển kinh tế - xã hội, quốc phòng và an ninh trên địa bàn.
+
+2. Chính phủ chỉ đạo các Bộ có liên quan và chính quyền tỉnh Tiền Giang tiếp tục rà soát, thống kê cụ thể số lượng các đơn vị hành chính thuộc diện phải sắp xếp mà chưa thực hiện sắp xếp trong giai đoạn 2023 - 2025, xây dựng phương án và lộ trình hoàn thiện các tiêu chuẩn, điều kiện cần thiết để bảo đảm thực hiện sắp xếp trong những năm tiếp theo theo đúng quy định.
+
+3. Hội đồng Dân tộc, các Ủy ban của Quốc hội và Đoàn đại biểu Quốc hội tỉnh Tiền Giang, trong phạm vi nhiệm vụ, quyền hạn của mình, giám sát việc thực hiện Nghị quyết này.
+
+Nghị quyết này được Ủy ban Thường vụ Quốc hội nước Cộng hòa xã hội chủ nghĩa Việt Nam khóa XV, phiên họp thứ 37, thông qua ngày 28 tháng 9 năm 2024.
+
+TM. ỦY BAN THƯỜNG VỤ QUỐC HỘI
+
+CHỦ TỊCH
+
+Trần Thanh Mẫn
