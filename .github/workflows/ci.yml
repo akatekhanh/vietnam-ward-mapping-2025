@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Tests and rebuild
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tests
+        run: python -m unittest discover -s tests -v
+      - name: Rebuild every format and check nothing changed
+        run: |
+          # The compat CSV stamps the build time; reuse the committed stamp.
+          export SOURCE_DATE_EPOCH="$(sed -n 2p csv/ward_mapping_2025_compat.csv | grep -oE '[0-9]+"$' | tr -d '"')"
+          python src/build_ward_mapping_2025.py
+          git status --porcelain
+          test -z "$(git status --porcelain)" || { echo "Outputs are out of date: run the build and commit."; git diff --stat; exit 1; }
+
+  import:
+    name: Import into PostgreSQL and MySQL
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 20
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: vn
+        ports: ["3306:3306"]
+        options: >-
+          --health-cmd "mysqladmin ping -h 127.0.0.1 -proot" --health-interval 5s --health-timeout 5s --health-retries 30
+    env:
+      CHECK_SQL: >-
+        SELECT DISTINCT new_ward_name FROM ward_mapping_2025
+        WHERE old_province_name = 'Hồ Chí Minh' AND old_district_name = '8' AND old_ward_name = '9'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Expected row count
+        run: echo "ROWS=$(( $(wc -l < csv/ward_mapping_2025.csv) - 1 ))" >> "$GITHUB_ENV"
+      - name: PostgreSQL
+        env:
+          PGHOST: localhost
+          PGUSER: postgres
+          PGPASSWORD: postgres
+        run: |
+          psql -v ON_ERROR_STOP=1 -q -f postgresql/postgresql_CreateTables_ward_mapping_2025.sql
+          psql -v ON_ERROR_STOP=1 -q -f postgresql/postgresql_ImportData_ward_mapping_2025.sql
+          test "$(psql -tAc 'SELECT COUNT(*) FROM ward_mapping_2025')" = "$ROWS"
+          test "$(psql -tAc "$CHECK_SQL")" = "Chánh Hưng"
+      - name: MySQL
+        run: |
+          db() { mysql -h 127.0.0.1 -uroot -proot --default-character-set=utf8mb4 vn "$@"; }
+          db < mysql/mysql_CreateTables_ward_mapping_2025.sql
+          db < mysql/mysql_ImportData_ward_mapping_2025.sql
+          test "$(db -N -B -e 'SELECT COUNT(*) FROM ward_mapping_2025')" = "$ROWS"
+          test "$(db -N -B -e "$CHECK_SQL")" = "Chánh Hưng"

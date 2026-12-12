@@ -1,0 +1,37 @@
+name: Release
+
+# Push a tag equal to DATASET_VERSION in src/version.py (for example v1.0.0),
+# with docs/release_notes/<tag>.md committed, to publish a release with a zip
+# per format.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the tag matches the dataset version
+        run: |
+          version="$(python3 -c 'import sys; sys.path.insert(0, "src"); from version import DATASET_VERSION; print(DATASET_VERSION)')"
+          test "$version" = "$GITHUB_REF_NAME" || { echo "Tag $GITHUB_REF_NAME but src/version.py says $version"; exit 1; }
+          test -f "docs/release_notes/$GITHUB_REF_NAME.md" || { echo "Missing docs/release_notes/$GITHUB_REF_NAME.md"; exit 1; }
+      - name: Package each format
+        run: |
+          mkdir dist
+          for f in csv json postgresql mysql sqlserver oracle sqlite; do
+            zip -qr "dist/ward_mapping_2025_${f}.zip" "$f" LICENSE
+          done
+          zip -qr dist/ward_mapping_2025_mongodb.zip mongodb json LICENSE
+          zip -qr dist/ward_mapping_2025_all.zip csv json postgresql mysql sqlserver oracle sqlite mongodb \
+            docs/ward_mapping_2025_review.txt README.md README_vi.md LICENSE
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/*.zip \
+            --title "$GITHUB_REF_NAME" --notes-file "docs/release_notes/$GITHUB_REF_NAME.md"

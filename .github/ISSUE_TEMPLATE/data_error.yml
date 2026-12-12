@@ -1,0 +1,39 @@
+name: Wrong or missing mapping / Báo sai dữ liệu
+description: An old ward maps to the wrong new ward, or is missing. / Một xã cũ chuyển sai xã mới, hoặc bị thiếu.
+title: "[Data] "
+body:
+  - type: input
+    id: old_ward
+    attributes:
+      label: Old ward / Xã cũ
+      description: Ward, district, province, and the code if you have it. / Xã, huyện, tỉnh, kèm mã nếu có.
+      placeholder: Phường 9, Quận 8, Thành phố Hồ Chí Minh (27403)
+    validations:
+      required: true
+  - type: input
+    id: current
+    attributes:
+      label: New ward in this dataset / Xã mới trong bảng này
+      placeholder: Phường Chánh Hưng (27418), or "missing" / "không có"
+    validations:
+      required: true
+  - type: input
+    id: expected
+    attributes:
+      label: New ward you expected / Xã mới đúng theo bạn
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source / Căn cứ
+      description: Resolution number and article, or a link to the official text. / Số hiệu nghị quyết và điều khoản, hoặc đường dẫn văn bản chính thức.
+      placeholder: Nghị quyết 1685/NQ-UBTVQH15, Điều 1, khoản 23
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Dataset version / Phiên bản dữ liệu
+      description: From ward_mapping_2025_metadata, or the release you downloaded. / Lấy từ bảng ward_mapping_2025_metadata, hoặc bản bạn tải về.
+      placeholder: v1.0.0

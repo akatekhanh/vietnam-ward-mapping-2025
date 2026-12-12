@@ -18,9 +18,11 @@ the new ward's other predecessors, distance. Old wards the text never names
 fall back to the vietnamadminunits converter. Every inferred decision is
 written to the review file.
 
-Writes to data/: ward_mapping_2025.csv and .json (names and GSO codes),
-ward_mapping_2025_compat.csv (13 columns, names only), and
-ward_mapping_2025_review.txt. Reads the pinned files in sources/.
+Writes csv/ward_mapping_2025.csv and json/ward_mapping_2025.json (names and
+GSO codes), csv/ward_mapping_2025_compat.csv (13 columns, names only), the
+import scripts in postgresql/, mysql/, sqlserver/, oracle/, sqlite/ and
+mongodb/ (see export_db.py), and docs/ward_mapping_2025_review.txt.
+Reads the pinned files in sources/.
 
 Usage: python3 src/build_ward_mapping_2025.py [reference.csv]
   reference.csv: optional mapping in the compat format to compare with, for
@@ -37,12 +39,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))    # importable under python -I too
 
 import export                                                # noqa: E402
+import export_db                                             # noqa: E402
 from pre2025_names import pre2025_names                      # noqa: E402
 from sources import load                                     # noqa: E402
 from vnnames import (DISTRICT_TYPES, PROVINCE_TYPES, WARD_TYPES,  # noqa: E402
                      loose, nfc, nkey, split_type)
 
-DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+ROOT = Path(__file__).resolve().parent.parent
 
 NON_UNIT = re.compile(r"^(khu vực|trường bắn)", re.I)  # areas, not wards: 'Trường bắn TB1'
 
@@ -309,10 +312,12 @@ def main():
     islands, ours = add_converter_fallback(pairs, old, new, convert, review)
     earlier = [(f, set().union(*(ours[t] for t in targets)), s) for f, targets, s in pre2025_names(old, review)]
     rows = export.build_rows(pairs, islands, earlier, old, new)
-    DATA_DIR.mkdir(exist_ok=True)
-    export.write_public_csv(rows, DATA_DIR / "ward_mapping_2025.csv")
-    export.write_json(rows, DATA_DIR / "ward_mapping_2025.json")
-    export.write_compat_csv(rows, DATA_DIR / "ward_mapping_2025_compat.csv")
+    for folder in ("csv", "json", "docs"):
+        (ROOT / folder).mkdir(exist_ok=True)
+    export.write_public_csv(rows, ROOT / "csv" / "ward_mapping_2025.csv")
+    export.write_json(rows, ROOT / "json" / "ward_mapping_2025.json")
+    export.write_compat_csv(rows, ROOT / "csv" / "ward_mapping_2025_compat.csv")
+    export_db.write_all(export.public_records(rows), ROOT)
 
     new_covered = {n for _, n in pairs} | {int(r["newWardCode"]) for r in islands}
     lines = [f"rows: {len(rows)}",
@@ -326,8 +331,8 @@ def main():
         lines.append(f"vs reference: {len(only_ref)} pairs only in reference, {len(only_here)} only here")
         review["reference pairs missing here"] += [str(p) for p in only_ref]
         review["pairs here missing from reference"] += [str(p) for p in only_here]
-    export.write_review(lines, review, DATA_DIR / "ward_mapping_2025_review.txt")
-    print(f"wrote {DATA_DIR}")
+    export.write_review(lines, review, ROOT / "docs" / "ward_mapping_2025_review.txt")
+    print(f"wrote outputs under {ROOT}")
 
 
 if __name__ == "__main__":
