@@ -74,9 +74,15 @@ def write_public_csv(rows, path):
             w.writerow("" if v is None else str(v).lower() if isinstance(v, bool) else v for v in vals)
 
 
+def public_records(rows):
+    """Rows as published: PUBLIC_COLUMNS only, codes as zero-padded strings,
+    empty cells None, is_pre_2025 a bool."""
+    return [{c: value(c, r[c]) for c in PUBLIC_COLUMNS} for r in rows]
+
+
 def write_json(rows, path):
     """A JSON array with one object per line: codes as strings, flag as bool."""
-    records = (json.dumps({c: value(c, r[c]) for c in PUBLIC_COLUMNS}, ensure_ascii=False) for r in rows)
+    records = (json.dumps(r, ensure_ascii=False) for r in public_records(rows))
     with open(path, "w", encoding="utf-8") as f:
         f.write("[\n" + ",\n".join(records) + "\n]\n")
 
